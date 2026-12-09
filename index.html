@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amira | Crafted with care</title>
+  <meta name="description" content="Amira: quality products and services, made with care. Get in touch on WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ===== Theme: change these to rebrand ===== */
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --ink: #1f1b16;
+      --muted: #6b6258;
+      --line: #e8e1d6;
+      --accent: #9c4a2f;
+      --accent-ink: #ffffff;
+      --accent-soft: #f3e6df;
+      --radius: 14px;
+      --max: 1120px;
+      --serif: "Fraunces", Georgia, "Times New Roman", serif;
+      --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.15; margin: 0 0 .5em; }
+    h1 { font-size: clamp(2.4rem, 5.5vw, 4rem); letter-spacing: -0.02em; }
+    h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); letter-spacing: -0.01em; }
+    h3 { font-size: 1.3rem; }
+    p { margin: 0 0 1em; }
+
+    .wrap { width: min(100% - 2.5rem, var(--max)); margin-inline: auto; }
+    section { padding: clamp(4rem, 9vw, 7rem) 0; }
+    .eyebrow {
+      display: inline-block;
+      font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1rem;
+    }
+    .lead { font-size: 1.15rem; color: var(--muted); max-width: 38em; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .85rem 1.4rem; border-radius: 999px;
+      font-weight: 600; font-size: .98rem; text-decoration: none;
+      border: 1.5px solid transparent; cursor: pointer;
+      transition: transform .15s ease, background .2s ease, color .2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); }
+    .btn-primary:hover { background: #823c25; }
+    .btn-ghost { border-color: var(--ink); color: var(--ink); background: transparent; }
+    .btn-ghost:hover { background: var(--ink); color: var(--bg); }
+
+    /* ===== Header ===== */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(250, 247, 242, .88);
+      backdrop-filter: saturate(160%) blur(10px);
+      border-bottom: 1px solid transparent;
+      transition: border-color .2s ease;
+    }
+    header.scrolled { border-color: var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .logo { font-family: var(--serif); font-size: 1.6rem; font-weight: 600; text-decoration: none; letter-spacing: -0.01em; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; margin: 0; padding: 0; }
+    .nav-links a:not(.btn) { text-decoration: none; font-weight: 500; font-size: .95rem; color: var(--muted); }
+    .nav-links a:not(.btn):hover { color: var(--ink); }
+    .menu-btn { display: none; background: none; border: 0; padding: .5rem; cursor: pointer; color: var(--ink); }
+
+    /* ===== Hero ===== */
+    .hero { padding-top: clamp(3rem, 7vw, 5rem); }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+    .hero-visual {
+      aspect-ratio: 4 / 5; border-radius: 200px 200px var(--radius) var(--radius);
+      background:
+        radial-gradient(circle at 30% 25%, #e9c9b4 0 18%, transparent 19%),
+        radial-gradient(circle at 70% 70%, #c98b6c 0 24%, transparent 25%),
+        linear-gradient(160deg, #f1dfd2, #d9a88c);
+      position: relative; overflow: hidden;
+    }
+    .hero-visual::after {
+      content: "Replace with your photo";
+      position: absolute; bottom: 1rem; left: 50%; transform: translateX(-50%);
+      font-size: .75rem; color: rgba(31,27,22,.55); white-space: nowrap;
+    }
+    .trust { display: flex; gap: 2.5rem; margin-top: 3rem; flex-wrap: wrap; }
+    .trust strong { display: block; font-family: var(--serif); font-size: 1.8rem; }
+    .trust span { font-size: .9rem; color: var(--muted); }
+
+    /* ===== Offerings ===== */
+    .section-head { max-width: 640px; margin-bottom: 3rem; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 2rem; transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -20px rgba(60, 30, 10, .25); }
+    .icon {
+      width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center;
+      background: var(--accent-soft); color: var(--accent); margin-bottom: 1.25rem;
+    }
+    .card p { color: var(--muted); margin-bottom: 1.25rem; }
+    .price { font-weight: 600; font-size: .95rem; }
+
+    /* ===== About ===== */
+    .about { background: var(--surface); border-block: 1px solid var(--line); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+    .checklist { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: .9rem; }
+    .checklist li { display: flex; gap: .75rem; align-items: flex-start; }
+    .checklist svg { flex: none; margin-top: .25rem; color: var(--accent); }
+    .quote-block {
+      background: var(--accent); color: var(--accent-ink); border-radius: var(--radius);
+      padding: clamp(2rem, 4vw, 3rem);
+    }
+    .quote-block p { font-family: var(--serif); font-size: clamp(1.3rem, 2.4vw, 1.7rem); line-height: 1.35; }
+    .quote-block small { opacity: .85; }
+
+    /* ===== Testimonials ===== */
+    .testimonials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .testimonial { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.75rem; margin: 0; }
+    .stars { color: #c98a1b; letter-spacing: 2px; margin-bottom: .75rem; }
+    .testimonial blockquote { margin: 0 0 1.25rem; }
+    .testimonial figcaption { font-size: .9rem; color: var(--muted); }
+    .testimonial figcaption strong { color: var(--ink); display: block; }
+
+    /* ===== FAQ ===== */
+    .faq { max-width: 760px; }
+    details { border-bottom: 1px solid var(--line); padding: 1.25rem 0; }
+    summary {
+      cursor: pointer; list-style: none; font-weight: 600; font-size: 1.05rem;
+      display: flex; justify-content: space-between; gap: 1rem;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-size: 1.4rem; line-height: 1; color: var(--accent); transition: transform .2s ease; }
+    details[open] summary::after { transform: rotate(45deg); }
+    details p { color: var(--muted); margin: .75rem 0 0; }
+
+    /* ===== Contact ===== */
+    .contact { background: var(--ink); color: var(--bg); }
+    .contact .lead { color: #bdb4a8; }
+    .contact-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(2rem, 6vw, 5rem); }
+    .contact-info { display: grid; gap: 1.5rem; align-content: start; }
+    .contact-info h3 { font-family: var(--sans); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: #bdb4a8; margin-bottom: .35rem; }
+    .contact-info p, .contact-info a { margin: 0; color: var(--bg); text-decoration: none; }
+    .contact-info a:hover { text-decoration: underline; }
+    .contact .btn-primary { background: #25d366; color: #0b2e17; }
+    .contact .btn-primary:hover { background: #1fbd5a; }
+
+    footer { background: var(--ink); color: #8f877c; font-size: .9rem; border-top: 1px solid #36302a; }
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 1.75rem 0; }
+    footer a { text-decoration: none; color: #bdb4a8; }
+
+    /* Floating WhatsApp button */
+    .wa-float {
+      position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 60;
+      width: 56px; height: 56px; border-radius: 50%;
+      background: #25d366; color: #fff; display: grid; place-items: center;
+      box-shadow: 0 10px 25px -8px rgba(0,0,0,.35); transition: transform .2s ease;
+    }
+    .wa-float:hover { transform: scale(1.06); }
+
+    /* Reveal on scroll */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .card, .btn, .wa-float { transition: none; }
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 900px) {
+      .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero-visual { max-width: 420px; width: 100%; margin-inline: auto; }
+      .cards, .testimonials { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .menu-btn { display: block; }
+      .nav-links {
+        position: absolute; top: 72px; left: 0; right: 0;
+        flex-direction: column; align-items: stretch; gap: 0;
+        background: var(--bg); border-bottom: 1px solid var(--line);
+        padding: .5rem 1.25rem 1.25rem; display: none;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links li a:not(.btn) { display: block; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+      .nav-links .btn { margin-top: 1rem; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header id="top">
+    <nav class="wrap nav" aria-label="Main">
+      <a href="#top" class="logo">Amira<span>.</span></a>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#offerings">Offerings</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact" class="btn btn-primary">Contact us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="reveal">
+          <span class="eyebrow">Welcome to Amira</span>
+          <h1>Thoughtfully made, personally delivered.</h1>
+          <p class="lead">Replace this line with one sentence about what you offer and who it is for. Keep it short, clear and warm.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary wa-link" href="#" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.4-1.7c1.7.9 3.7 1.4 5.6 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.3zM12 21.7c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.8 9.8 0 0 1-1.5-5.1C2.1 6.4 6.5 2 12 2c2.6 0 5.1 1 7 2.9a9.8 9.8 0 0 1 2.9 7c0 5.5-4.4 9.8-9.9 9.8zm5.4-7.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.300-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+              Chat on WhatsApp
+            </a>
+            <a class="btn btn-ghost" href="#offerings">See what we offer</a>
+          </div>
+          <div class="trust">
+            <div><strong>500+</strong><span>Happy customers</span></div>
+            <div><strong>4.9/5</strong><span>Average rating</span></div>
+            <div><strong>Since 2020</strong><span>Serving locally</span></div>
+          </div>
+        </div>
+        <div class="hero-visual reveal" role="img" aria-label="Amira featured image placeholder"></div>
+      </div>
+    </section>
+
+    <!-- ================= OFFERINGS ================= -->
+    <section id="offerings">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">What we offer</span>
+          <h2>Everything you need, nothing you don't.</h2>
+          <p class="lead">Describe your three main products or services below. Add prices or "from" amounts if you like.</p>
+        </div>
+        <div class="cards">
+          <article class="card reveal">
+            <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg></div>
+            <h3>Signature offering</h3>
+            <p>Your best-known product or service. What makes it special and who it suits.</p>
+            <div class="price">From RM 00</div>
+          </article>
+          <article class="card reveal">
+            <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></div>
+            <h3>Custom &amp; gift orders</h3>
+            <p>Personalised options for special occasions, corporate gifts or bulk requests.</p>
+            <div class="price">Quote on request</div>
+          </article>
+          <article class="card reveal">
+            <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7zM5.5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM18.5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg></div>
+            <h3>Delivery &amp; pickup</h3>
+            <p>Explain your delivery areas, lead times and pickup options here.</p>
+            <div class="price">Free above RM 00</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section id="about" class="about">
+      <div class="wrap about-grid">
+        <div class="reveal">
+          <span class="eyebrow">Our story</span>
+          <h2>Small business, big care.</h2>
+          <p class="lead">Tell visitors how Amira started, what you believe in, and why customers keep coming back. Two or three short sentences work best.</p>
+          <ul class="checklist">
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Quality materials and ingredients</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Fast, friendly replies on WhatsApp</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Made locally, packed with care</li>
+          </ul>
+        </div>
+        <div class="quote-block reveal">
+          <p>"Every order is made as if it were for our own family."</p>
+          <small>Amira, Founder</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TESTIMONIALS ================= -->
+    <section id="reviews">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Kind words</span>
+          <h2>What customers say</h2>
+          <p class="lead">Swap these placeholders for real reviews from your customers.</p>
+        </div>
+        <div class="testimonials">
+          <figure class="testimonial reveal">
+            <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>"Placeholder review. Paste a real customer quote here."</blockquote>
+            <figcaption><strong>Customer name</strong>City</figcaption>
+          </figure>
+          <figure class="testimonial reveal">
+            <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>"Placeholder review. Paste a real customer quote here."</blockquote>
+            <figcaption><strong>Customer name</strong>City</figcaption>
+          </figure>
+          <figure class="testimonial reveal">
+            <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>"Placeholder review. Paste a real customer quote here."</blockquote>
+            <figcaption><strong>Customer name</strong>City</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section id="faq" style="padding-top:0">
+      <div class="wrap faq">
+        <div class="section-head reveal">
+          <span class="eyebrow">FAQ</span>
+          <h2>Good to know</h2>
+        </div>
+        <details class="reveal">
+          <summary>How do I place an order?</summary>
+          <p>Message us on WhatsApp with what you'd like and your preferred date. We'll confirm availability and payment details.</p>
+        </details>
+        <details class="reveal">
+          <summary>Which areas do you deliver to?</summary>
+          <p>List your delivery areas and any fees here.</p>
+        </details>
+        <details class="reveal">
+          <summary>How much notice do you need?</summary>
+          <p>State your usual lead time, for example 2 to 3 days for regular orders and 1 week for custom orders.</p>
+        </details>
+        <details class="reveal">
+          <summary>What payment methods do you accept?</summary>
+          <p>For example: online transfer, DuitNow QR, or cash on pickup.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact" class="contact">
+      <div class="wrap contact-grid">
+        <div class="reveal">
+          <span class="eyebrow" style="color:#e7a98f">Get in touch</span>
+          <h2>Let's make something for you.</h2>
+          <p class="lead">The quickest way to reach us is WhatsApp. We usually reply within a few hours.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary wa-link" href="#" target="_blank" rel="noopener">Chat on WhatsApp</a>
+          </div>
+        </div>
+        <div class="contact-info reveal">
+          <div><h3>Phone / WhatsApp</h3><p><a class="wa-link" href="#" target="_blank" rel="noopener">+60 12-345 6789</a></p></div>
+          <div><h3>Email</h3><p><a href="mailto:hello@example.com">hello@example.com</a></p></div>
+          <div><h3>Location</h3><p>Your street address,<br>City, State, Postcode</p></div>
+          <div><h3>Hours</h3><p>Mon &ndash; Sat: 9am &ndash; 6pm<br>Sun: Closed</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; <span id="year"></span> Amira. All rights reserved.</span>
+      <span><a href="#top">Back to top &uarr;</a></span>
+    </div>
+  </footer>
+
+  <a class="wa-float wa-link" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.4-1.7c1.7.9 3.7 1.4 5.6 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.3zM12 21.7c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.8 9.8 0 0 1-1.5-5.1C2.1 6.4 6.5 2 12 2c2.6 0 5.1 1 7 2.9a9.8 9.8 0 0 1 2.9 7c0 5.5-4.4 9.8-9.9 9.8zm5.4-7.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+  </a>
+
+  <script>
+    // ===== Settings: edit these =====
+    const WHATSAPP_NUMBER = "60123456789"; // country code + number, digits only
+    const WHATSAPP_MESSAGE = "Hi Amira, I'd like to ask about your products.";
+
+    // Wire up every WhatsApp link
+    const waUrl = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(WHATSAPP_MESSAGE);
+    document.querySelectorAll(".wa-link").forEach(a => a.href = waUrl);
+
+    // Footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Mobile menu
+    const menuBtn = document.querySelector(".menu-btn");
+    const navLinks = document.getElementById("nav-links");
+    menuBtn.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", open);
+      menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    });
+    navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+    }));
+
+    // Header border on scroll
+    const header = document.querySelector("header");
+    const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 8);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    // Reveal on scroll
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+    } else {
+      document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
+    }
+  </script>
+</body>
+</html>
